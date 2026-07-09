@@ -48,7 +48,7 @@ export interface AiInsight {
   title: string;
   message: string;
   actionLabel?: string;
-  actionKey?: 'setTenure' | 'setRate' | 'setLoanAmount' | 'addPrepayment';
+  actionKey?: 'setTenure' | 'incrementTenure' | 'setRate' | 'setLoanAmount' | 'addPrepayment';
   actionValue?: any;
 }
 

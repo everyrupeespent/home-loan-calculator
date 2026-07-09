@@ -327,7 +327,16 @@ export class App implements OnDestroy {
   applyInsightAction(insight: AiInsight): void {
     switch (insight.actionKey) {
       case 'setTenure':
-        this.loanTermYears = insight.actionValue;
+        // actionValue is an absolute target year — assign directly, clamped to max
+        this.loanTermYears = Math.min(this.C.term.max, insight.actionValue);
+        this.touched['loanTermYears'] = true;
+        break;
+      case 'incrementTenure':
+        // actionValue is a delta — add to current tenure, clamped to max
+        this.loanTermYears = Math.min(
+          this.C.term.max,
+          this.loanTermYears + insight.actionValue
+        );
         this.touched['loanTermYears'] = true;
         break;
       case 'setRate':
