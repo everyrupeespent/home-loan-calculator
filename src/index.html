@@ -9,5 +9,28 @@
 </head>
 <body>
   <app-root></app-root>
+
+  <!-- GoatCounter: tracking script -->
+  <script data-goatcounter="https://everyrupeespent.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+
+  <!-- GoatCounter: render visit count into #gc-visit-count once script loads -->
+  <script>
+    (function waitForGC() {
+      if (window.goatcounter && window.goatcounter.visit_count) {
+        window.goatcounter.visit_count({
+          append: '#gc-visit-count',
+          type:   'svg',
+          style: '\
+            #gcvc-border { fill: #f1f5f9; stroke: #e2e8f0; } \
+            #gcvc        { fill: #475569; font-family: Segoe UI, system-ui, sans-serif; font-size: 11px; } \
+          '
+        });
+      } else {
+        // Script still loading — retry every 300ms
+        setTimeout(waitForGC, 300);
+      }
+    })();
+  </script>
 </body>
 </html>

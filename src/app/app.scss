@@ -927,6 +927,71 @@ tr.prepay-highlight { background: #f0fdf4 !important; }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
+// FOOTER
+// ═══════════════════════════════════════════════════════════════════════════
+.footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: .85rem 1.5rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  border-top: 1px solid $slate-200;
+}
+
+.footer-copy {
+  font-size: .72rem;
+  color: $slate-400;
+  letter-spacing: .01em;
+}
+
+// ── Visitor counter ────────────────────────────────────────────────────────
+.visitor-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: $slate-50;
+  border: 1px solid $slate-200;
+  border-radius: 20px;
+  padding: 4px 12px 4px 8px;
+  font-size: .72rem;
+  color: $slate-600;
+}
+
+.visitor-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $green;
+  flex-shrink: 0;
+  animation: vcPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes vcPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: .5; transform: scale(.85); }
+}
+
+.visitor-label {
+  color: $slate-400;
+  font-size: .7rem;
+}
+
+// GoatCounter injects an <svg> into this span
+#gc-visit-count {
+  display: inline-flex;
+  align-items: center;
+
+  svg {
+    height: 16px;
+    width: auto;
+    display: block;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
 // RESPONSIVE
 // ═══════════════════════════════════════════════════════════════════════════
 @media (max-width: 1024px) {

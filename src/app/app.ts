@@ -1,5 +1,5 @@
 import {
-  Component, ViewChild, ElementRef, OnDestroy, ChangeDetectorRef
+  Component, ViewChild, ElementRef, OnDestroy, OnInit, ChangeDetectorRef
 } from '@angular/core';
 import { CommonModule, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,7 +22,7 @@ import {
   templateUrl: './app.html',
   styleUrls: ['./app.scss']
 })
-export class App implements OnDestroy {
+export class App implements OnDestroy, OnInit {
 
   @ViewChild('pieChartRef')  pieChartRef!:  ElementRef<HTMLCanvasElement>;
   @ViewChild('barChartRef')  barChartRef!:  ElementRef<HTMLCanvasElement>;
@@ -31,6 +31,7 @@ export class App implements OnDestroy {
   // ── Expose constants to template ─────────────────────────────────────────
   readonly C = LOAN_CONSTRAINTS;
   readonly Math = Math;
+  readonly currentYear = new Date().getFullYear();
 
   // ── Loan inputs ──────────────────────────────────────────────────────────
   loanAmount:          number = 1_0_000_000;
@@ -77,6 +78,8 @@ export class App implements OnDestroy {
     private vld:      ValidationService,
     private cdr:      ChangeDetectorRef
   ) {}
+
+  ngOnInit(): void {}   // GoatCounter visit_count() runs from index.html
 
   // ── Helpers ───────────────────────────────────────────────────────────────
 
