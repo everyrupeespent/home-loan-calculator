@@ -927,6 +927,48 @@ tr.prepay-highlight { background: #f0fdf4 !important; }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
+// SEO CONTENT
+// ═══════════════════════════════════════════════════════════════════════════
+.seo-content {
+  .section-title { margin-bottom: .75rem; }
+
+  p { color: $slate-700; margin-bottom: .85rem; }
+
+  .emi-formula {
+    font-weight: 700;
+    color: $blue-darker;
+    background: $blue-bg;
+    border: 1px solid $blue-border;
+    border-radius: $radius-sm;
+    padding: .7rem 1rem;
+    text-align: center;
+  }
+
+  .emi-formula-vars {
+    list-style: none;
+    margin-bottom: .85rem;
+
+    li {
+      color: $slate-700;
+      padding: .2rem 0;
+
+      strong { color: $blue-darker; }
+    }
+  }
+
+  .faq-item {
+    margin-top: 1rem;
+
+    h3 {
+      font-size: .85rem;
+      font-weight: 700;
+      color: $slate-800;
+      margin-bottom: .3rem;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
 // FOOTER
 // ═══════════════════════════════════════════════════════════════════════════
 .footer {

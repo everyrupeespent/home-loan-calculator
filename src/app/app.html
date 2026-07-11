@@ -2,8 +2,7 @@
 <header class="header">
   <div class="header-icon">🏠</div>
   <div class="header-text">
-    <h1>Home Loan Calculator</h1>
-    <p>EMI · Amortization · AI Advisor &nbsp;|&nbsp; All values in Indian Rupees (INR)</p>
+    <h1>Home Loan EMI Calculator</h1>
   </div>
 </header>
 
@@ -419,7 +418,7 @@
 
     <!-- ── AMORTIZATION TABLE ─────────────────────────────────────── -->
     <div class="card mb-md">
-      <div class="section-title">📅 Amortization Schedule</div>
+      <div class="section-">📅 Amortization Schedule</div>
 
       <div class="tab-bar">
         <button type="button" class="tab-btn" [class.active]="activeTab==='yearly'" (click)="activeTab='yearly'">
@@ -542,9 +541,59 @@
   } <!-- /if calculated -->
 </div>
 
+<!-- ══ SEO CONTENT ══════════════════════════════════════════════════════ -->
+<section class="container seo-content">
+  <div class="card">
+    <h2 class="section-title">How is Home Loan EMI Calculated?</h2>
+    <p>
+      Your home loan EMI (Equated Monthly Installment) is the fixed amount you pay every month
+      towards principal and interest, calculated using the reducing-balance method followed by
+      Indian banks and NBFCs.
+    </p>
+    <p class="emi-formula">EMI = [P &times; R &times; (1 + R)<sup>N</sup>] &divide; [(1 + R)<sup>N</sup> &minus; 1]</p>
+    <ul class="emi-formula-vars">
+      <li><strong>P</strong> &mdash; Principal loan amount</li>
+      <li><strong>R</strong> &mdash; Monthly interest rate (annual interest rate &divide; 12 &divide; 100)</li>
+      <li><strong>N</strong> &mdash; Loan tenure in months</li>
+    </ul>
+    <p>
+      For example, a &#8377;50,00,000 home loan at 8.5% annual interest for 20 years works out to
+      an EMI of about &#8377;43,391 per month. Use the calculator above to compute your exact EMI,
+      view the month-by-month amortization schedule, and see how prepayments reduce your total
+      interest outgo.
+    </p>
+
+    <h2 class="section-title mt-sm">Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>What is EMI in a home loan?</h3>
+      <p>
+        EMI stands for Equated Monthly Installment &mdash; a fixed monthly payment that combines
+        both principal repayment and interest, calculated so that the loan is fully repaid by the
+        end of its tenure.
+      </p>
+    </div>
+    <div class="faq-item">
+      <h3>How does prepayment reduce my home loan interest?</h3>
+      <p>
+        Every prepayment is applied directly to your outstanding principal, which lowers the
+        interest charged in every subsequent month. You can choose to use the savings to either
+        reduce your remaining tenure or lower your EMI amount.
+      </p>
+    </div>
+    <div class="faq-item">
+      <h3>Does the interest rate or the loan tenure affect EMI more?</h3>
+      <p>
+        Both affect EMI, but tenure has a bigger long-term cost impact: a longer tenure lowers the
+        EMI but sharply increases total interest paid, while a small change in interest rate has a
+        smaller effect on the monthly EMI but still adds up over a long tenure.
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- ══ FOOTER ════════════════════════════════════════════════════════════ -->
 <footer class="footer">
-  <span class="footer-copy">© {{ currentYear }} Every Rupee Spent · All calculations run locally in your browser 🇮🇳</span>
+  <span class="footer-copy">© {{ currentYear }} Every Rupee Spent. 🇮🇳</span>
   <div class="visitor-counter">
     <span class="visitor-dot"></span>
     <span class="visitor-label">👥 Visitors</span>
