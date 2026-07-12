@@ -1,7 +1,5 @@
 import { Injectable } from '@angular/core';
-import { LOAN_CONSTRAINTS, ValidationResult, PrepaymentFieldError } from './models';
-
-const C = LOAN_CONSTRAINTS;
+import { LOAN_CONSTRAINTS, LoanConstraints, ValidationResult, PrepaymentFieldError } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ValidationService {
@@ -13,7 +11,8 @@ export class ValidationService {
     loanStartDate: string;
     borrowerAge: number | null;
     monthlyIncome: number | null;
-  }): ValidationResult {
+  }, constraints: LoanConstraints = LOAN_CONSTRAINTS): ValidationResult {
+    const C = constraints;
     const errors: Record<string, string> = {};
 
     // Loan amount
@@ -91,7 +90,13 @@ export class ValidationService {
     return { valid: Object.keys(errors).length === 0, errors };
   }
 
-  validatePrepayment(month: number | null, amount: number | null, maxMonth: number): PrepaymentFieldError {
+  validatePrepayment(
+    month: number | null,
+    amount: number | null,
+    maxMonth: number,
+    constraints: LoanConstraints = LOAN_CONSTRAINTS
+  ): PrepaymentFieldError {
+    const C = constraints;
     const errors: PrepaymentFieldError = {};
 
     if (month === null || month === undefined || String(month) === '') {

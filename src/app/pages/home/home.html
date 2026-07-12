@@ -1,0 +1,42 @@
+<div class="container">
+  <section class="hero mb-lg">
+    <span class="hero-eyebrow">Free · Instant · No Sign-up</span>
+    <h1>Know the Real Cost Before You Commit</h1>
+    <p>
+      A single decision — the tenure you pick, a prepayment you skip, a SIP you delay by a year —
+      can be worth lakhs over time. These calculators turn that decision into hard numbers, so
+      every rupee you borrow, invest or withdraw is a choice you made on purpose.
+    </p>
+  </section>
+
+  <section class="insights-section mb-lg">
+    @for (i of insights; track i.title) {
+      <div class="insight-callout">
+        <div class="insight-callout-icon">{{ i.icon }}</div>
+        <div class="insight-callout-body">
+          <h3>{{ i.title }}</h3>
+          <p>{{ i.body }}</p>
+        </div>
+      </div>
+    }
+  </section>
+
+  @for (g of groups; track g.label) {
+    <section class="calc-group mb-lg">
+      <div class="calc-group-header">
+        <h2>{{ g.label }}</h2>
+        <p>{{ g.hint }}</p>
+      </div>
+      <div class="calc-grid">
+        @for (c of g.calculators; track c.route) {
+          <a class="calc-card" [routerLink]="c.route">
+            <div class="calc-card-icon">{{ c.icon }}</div>
+            <div class="calc-card-title">{{ c.title }}</div>
+            <p class="calc-card-desc">{{ c.description }}</p>
+            <span class="calc-card-cta">Open calculator →</span>
+          </a>
+        }
+      </div>
+    </section>
+  }
+</div>
