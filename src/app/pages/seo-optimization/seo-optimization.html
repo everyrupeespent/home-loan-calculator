@@ -1,0 +1,41 @@
+<div class="container">
+  <section class="hero mb-lg">
+    <span class="hero-eyebrow">🤖 AI-Powered</span>
+    <h1>SEO Optimization, Done by an AI Agent</h1>
+    <p>
+      Send us your website. Our AI SEO agent crawls it, checks Core Web Vitals and
+      crawlability, and hands back a prioritized, plain-language action plan — plus
+      ready-to-paste snippets — so you know exactly what to fix and why.
+    </p>
+  </section>
+
+  <section class="feature-grid mb-lg">
+    @for (f of features; track f.title) {
+      <div class="feature-callout">
+        <div class="feature-callout-icon">{{ f.icon }}</div>
+        <div class="feature-callout-body">
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.body }}</p>
+        </div>
+      </div>
+    }
+  </section>
+
+  <section class="card pricing-card">
+    <div class="section-title">Pricing</div>
+    <div class="pricing-grid">
+      @for (p of pricing; track p.region) {
+        <div class="pricing-tier">
+          <span class="pricing-tier-region">{{ p.flag }} {{ p.region }}</span>
+          <span class="pricing-tier-price">{{ p.price }}</span>
+          <span class="pricing-tier-note">{{ p.note }}</span>
+        </div>
+      }
+    </div>
+    <p class="pricing-scope">
+      Scope: audit &amp; recommend only — we never modify your site. You get a single
+      Markdown/PDF report with the full findings and an owner-only action checklist.
+    </p>
+    <a class="btn btn-primary" [href]="mailtoHref">✉️ Request an audit</a>
+  </section>
+</div>

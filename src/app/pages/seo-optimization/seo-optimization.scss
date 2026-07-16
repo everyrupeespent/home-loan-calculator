@@ -1,0 +1,127 @@
+.hero {
+  text-align: center;
+  padding: 1rem 0 .5rem;
+
+  h1 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #1e40af;
+    letter-spacing: -.02em;
+    margin-bottom: .6rem;
+  }
+
+  p {
+    font-size: .92rem;
+    color: #475569;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: .7rem;
+  font-weight: 700;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 20px;
+  padding: 4px 12px;
+  letter-spacing: .03em;
+  margin-bottom: .75rem;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FEATURES
+// ═══════════════════════════════════════════════════════════════════════════
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.feature-callout {
+  display: flex;
+  gap: .75rem;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,.04);
+  border-left: 3px solid #3b82f6;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  padding: 1.1rem 1.15rem;
+}
+
+.feature-callout-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.feature-callout-body {
+  h3 {
+    font-size: .86rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: .35rem;
+  }
+
+  p {
+    font-size: .78rem;
+    color: #64748b;
+    line-height: 1.55;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PRICING
+// ═══════════════════════════════════════════════════════════════════════════
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pricing-tier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: .3rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem 1rem;
+}
+
+.pricing-tier-region {
+  font-size: .8rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.pricing-tier-price {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #1e40af;
+}
+
+.pricing-tier-note {
+  font-size: .72rem;
+  color: #94a3b8;
+}
+
+.pricing-scope {
+  font-size: .78rem;
+  color: #64748b;
+  line-height: 1.55;
+  margin-bottom: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  .feature-grid,
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
