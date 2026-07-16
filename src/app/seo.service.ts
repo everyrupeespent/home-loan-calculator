@@ -14,6 +14,11 @@ export interface SoftwareAppJsonLd {
   url: string;
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class SeoService {
   constructor(private meta: Meta, @Inject(DOCUMENT) private doc: Document) {}
@@ -60,6 +65,30 @@ export class SeoService {
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Any',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }
+    });
+  }
+
+  updateFaqJsonLd(items: FaqItem[]): void {
+    const id = 'page-faq-jsonld';
+    const existing = this.doc.getElementById(id) as HTMLScriptElement | null;
+    if (items.length === 0) {
+      existing?.remove();
+      return;
+    }
+    const script = existing ?? this.doc.createElement('script');
+    if (!existing) {
+      script.id = id;
+      script.type = 'application/ld+json';
+      this.doc.head.appendChild(script);
+    }
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: items.map(item => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer }
+      }))
     });
   }
 

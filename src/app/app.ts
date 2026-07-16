@@ -1,4 +1,5 @@
-import { Component, ElementRef, HostListener, OnInit } from '@angular/core';
+import { Component, ElementRef, HostListener, Inject, OnInit } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { Router, RouterOutlet, RouterLink, RouterLinkActive, NavigationEnd, ActivatedRouteSnapshot } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { SeoService } from './seo.service';
@@ -77,7 +78,12 @@ export class App implements OnInit {
   calcMenuOpen = false;
   activeCategory: string | null = null;
 
-  constructor(private router: Router, private seo: SeoService, private elRef: ElementRef) {}
+  constructor(
+    private router: Router,
+    private seo: SeoService,
+    private elRef: ElementRef,
+    @Inject(DOCUMENT) private doc: Document
+  ) {}
 
   ngOnInit(): void {
     this.router.events
@@ -86,7 +92,7 @@ export class App implements OnInit {
         let snapshot: ActivatedRouteSnapshot = this.router.routerState.snapshot.root;
         while (snapshot.firstChild) snapshot = snapshot.firstChild;
         const description = snapshot.data['description'] as string | undefined;
-        const canonicalUrl = `https://everyrupeespent.com${e.urlAfterRedirects}`;
+        const canonicalUrl = this.toCanonicalUrl(e.urlAfterRedirects);
         if (description) this.seo.updateDescription(description);
         if (snapshot.title) this.seo.updateTitleTags(snapshot.title);
         this.seo.updateCanonical(canonicalUrl);
@@ -99,7 +105,25 @@ export class App implements OnInit {
         }
         this.seo.trackPageview(e.urlAfterRedirects);
         this.closeMenus();
+
+        const faqItems = Array.from(this.doc.querySelectorAll('.faq-item'))
+          .map(el => ({
+            question: el.querySelector('h3')?.textContent?.trim() ?? '',
+            answer: el.querySelector('p')?.textContent?.trim() ?? ''
+          }))
+          .filter(item => item.question && item.answer);
+        this.seo.updateFaqJsonLd(faqItems);
       });
+  }
+
+  // The site is served from S3, which 302s a path without a trailing slash to
+  // the slash version. Canonical tags must point straight at the URL that
+  // actually returns 200, regardless of which form was navigated to.
+  private toCanonicalUrl(urlAfterRedirects: string): string {
+    const [pathAndQuery, fragment] = urlAfterRedirects.split('#');
+    const [path, query] = pathAndQuery.split('?');
+    const normalizedPath = path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`;
+    return `https://everyrupeespent.com${normalizedPath}${query ? '?' + query : ''}${fragment ? '#' + fragment : ''}`;
   }
 
   private categoryForCurrentRoute(): string | null {
