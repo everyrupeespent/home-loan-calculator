@@ -86,8 +86,17 @@ export class App implements OnInit {
         let snapshot: ActivatedRouteSnapshot = this.router.routerState.snapshot.root;
         while (snapshot.firstChild) snapshot = snapshot.firstChild;
         const description = snapshot.data['description'] as string | undefined;
+        const canonicalUrl = `https://everyrupeespent.com${e.urlAfterRedirects}`;
         if (description) this.seo.updateDescription(description);
-        this.seo.updateCanonical(`https://everyrupeespent.com${e.urlAfterRedirects}`);
+        if (snapshot.title) this.seo.updateTitleTags(snapshot.title);
+        this.seo.updateCanonical(canonicalUrl);
+        if (snapshot.title && description) {
+          this.seo.updateSoftwareAppJsonLd({
+            name: snapshot.title.replace(' | Every Rupee Spent', '').split(' - ')[0],
+            description,
+            url: canonicalUrl
+          });
+        }
         this.seo.trackPageview(e.urlAfterRedirects);
         this.closeMenus();
       });

@@ -24,9 +24,9 @@ export const routes: Routes = [
   {
     path: '',
     component: Home,
-    title: 'Free Financial Calculators - Loan EMI, PPF, SIP, STP, SWP & FIRE | Every Rupee Spent',
+    title: 'Free Financial Calculators for India | Every Rupee Spent',
     data: {
-      description: 'Free, instant calculators for loans and investments — Home Loan EMI, Personal Loan EMI, PPF, SIP, STP, SWP and FIRE — with charts, amortization schedules and prepayment insights that can save you lakhs.'
+      description: 'Free online calculators for Home Loan EMI, Personal Loan EMI, SIP, PPF, Income Tax and more — instant results, charts and amortization schedules.'
     }
   },
   {

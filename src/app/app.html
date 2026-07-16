@@ -1,8 +1,10 @@
 <!-- ══ HEADER ══════════════════════════════════════════════════════════ -->
 <header class="header">
-  <a routerLink="/" class="header-icon">🏠</a>
+  <a routerLink="/" class="header-icon">
+    <img src="logo.svg" alt="Every Rupee Spent logo" width="36" height="36">
+  </a>
   <div class="header-text">
-    <h1><a routerLink="/">Every Rupee Spent</a></h1>
+    <p class="header-brand"><a routerLink="/">Every Rupee Spent</a></p>
   </div>
 
   <button type="button" class="nav-toggle" [class.open]="mobileMenuOpen"
@@ -65,12 +67,25 @@
 
 <!-- ══ FOOTER ════════════════════════════════════════════════════════════ -->
 <footer class="footer">
-  <span class="footer-copy">© {{ currentYear }} Every Rupee Spent. 🇮🇳</span>
-  <div class="visitor-counter">
-    <span class="visitor-dot"></span>
-    <span class="visitor-label">👥 Visitors</span>
-    <!-- GoatCounter injects the SVG count badge here -->
-    <span id="gc-visit-count"></span>
+  <nav class="footer-sitemap" aria-label="All calculators">
+    @for (category of navCategories; track category.key) {
+      <div class="footer-sitemap-group">
+        <span class="footer-sitemap-heading">{{ category.label }}</span>
+        @for (item of category.items; track item.path) {
+          <a [routerLink]="item.path">{{ item.label }}</a>
+        }
+      </div>
+    }
+  </nav>
+
+  <div class="footer-bottom">
+    <span class="footer-copy">© {{ currentYear }} Every Rupee Spent. 🇮🇳</span>
+    <div class="visitor-counter">
+      <span class="visitor-dot"></span>
+      <span class="visitor-label">👥 Visitors</span>
+      <!-- GoatCounter injects the SVG count badge here -->
+      <span id="gc-visit-count"></span>
+    </div>
   </div>
   <noscript><img src="https://everyrupeespent.goatcounter.com/count?p=/" alt=""/></noscript>
 </footer>
